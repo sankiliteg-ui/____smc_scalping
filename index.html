@@ -4,17 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>SMC Scalper — Bot Logic</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* System fonts only — no internet needed, works offline on Android */
+@font-face {
+  font-family: 'DisplayFont';
+  src: local('Impact'), local('Arial Black'), local('sans-serif-condensed');
+}
 :root{
   --bg:#060a14;--card:#0d1526;--border:#1a2d4a;
   --accent:#00d4ff;--green:#00ff88;--red:#ff4466;
   --yellow:#ffcc00;--purple:#b06aff;--orange:#ff8c42;
   --text:#ddeeff;--dim:#7a9ab8;--muted:#3a5570;
+  --font-main: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+  --font-display: Impact, 'Arial Black', 'sans-serif-condensed', sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;overflow-x:hidden;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-main);overflow-x:hidden;}
 body::before{content:'';position:fixed;inset:0;
   background-image:linear-gradient(rgba(0,212,255,.02) 1px,transparent 1px),
   linear-gradient(90deg,rgba(0,212,255,.02) 1px,transparent 1px);
@@ -25,19 +32,19 @@ nav{position:sticky;top:0;z-index:100;background:rgba(6,10,20,.95);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid var(--border);padding:11px 16px;
   display:flex;align-items:center;justify-content:space-between;}
-.nlogo{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;
+.nlogo{font-family:var(--font-display);font-size:19px;letter-spacing:2px;
   background:linear-gradient(90deg,var(--accent),var(--green));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.ndot{display:flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:10px;color:var(--green);}
+.ndot{display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;color:var(--green);}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite;}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,255,136,.5);}50%{opacity:.6;box-shadow:0 0 0 5px rgba(0,255,136,0);}}
 
 /* HERO */
 .hero{text-align:center;padding:44px 20px 36px;position:relative;z-index:1;}
 .hbadge{display:inline-block;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.25);
-  color:var(--accent);font-family:'Space Mono',monospace;font-size:9px;
+  color:var(--accent);font-family:var(--font-mono);font-size:9px;
   padding:4px 12px;letter-spacing:2px;border-radius:2px;margin-bottom:18px;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,11vw,82px);
+.hero h1{font-family:var(--font-display);font-size:clamp(40px,11vw,82px);
   letter-spacing:3px;line-height:1;margin-bottom:10px;
   background:linear-gradient(135deg,#fff 0%,var(--accent) 55%,var(--green) 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
@@ -48,8 +55,8 @@ nav{position:sticky;top:0;z-index:100;background:rgba(6,10,20,.95);
 
 /* SECTION */
 .sec{position:relative;z-index:1;padding:0 14px;margin-bottom:56px;}
-.slabel{font-family:'Space Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:3px;margin-bottom:5px;}
-.stitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,6vw,40px);
+.slabel{font-family:var(--font-mono);font-size:9px;color:var(--accent);letter-spacing:3px;margin-bottom:5px;}
+.stitle{font-family:var(--font-display);font-size:clamp(26px,6vw,40px);
   letter-spacing:2px;color:#fff;margin-bottom:20px;}
 .mw{max-width:780px;margin:0 auto;}
 
@@ -58,17 +65,17 @@ nav{position:sticky;top:0;z-index:100;background:rgba(6,10,20,.95);
   border-bottom:1px solid var(--border);overflow:hidden;padding:9px 0;margin:32px 0;z-index:1;position:relative;}
 .ttrack{display:flex;gap:44px;animation:tick 22s linear infinite;white-space:nowrap;}
 @keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-.titem{font-family:'Space Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:1px;}
+.titem{font-family:var(--font-mono);font-size:10px;color:var(--dim);letter-spacing:1px;}
 .titem span{color:var(--accent);}
 
 /* CHART CARD */
 .chart-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px;}
 .chart-top{padding:11px 14px;border-bottom:1px solid var(--border);
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
-.cpair{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:#fff;}
+.cpair{font-family:var(--font-mono);font-size:12px;font-weight:700;color:#fff;}
 .ctf{font-size:9px;padding:2px 7px;background:rgba(0,212,255,.1);color:var(--accent);
-  border-radius:3px;font-family:'Space Mono',monospace;}
-.cstatus{font-size:10px;color:var(--green);font-family:'Space Mono',monospace;}
+  border-radius:3px;font-family:var(--font-mono);}
+.cstatus{font-size:10px;color:var(--green);font-family:var(--font-mono);}
 canvas{display:block;width:100%;}
 .chart-legend{padding:9px 14px;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border);}
 .li{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--dim);}
@@ -77,7 +84,7 @@ canvas{display:block;width:100%;}
 /* STEP TABS */
 .step-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
 .stab{background:var(--card);border:1px solid var(--border);color:var(--dim);
-  padding:7px 13px;border-radius:6px;font-family:'Space Mono',monospace;font-size:10px;
+  padding:7px 13px;border-radius:6px;font-family:var(--font-mono);font-size:10px;
   cursor:pointer;transition:all .2s;letter-spacing:1px;}
 .stab.active{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,.08);}
 
@@ -93,11 +100,11 @@ canvas{display:block;width:100%;}
 .bcard{background:var(--card);border:1px solid var(--border);border-radius:10px;
   padding:14px 16px;flex:1;}
 .btop{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;flex-wrap:wrap;gap:5px;}
-.btitle{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;}
-.mtag{font-size:8px;padding:2px 7px;border-radius:2px;letter-spacing:1px;font-family:'Space Mono',monospace;}
+.btitle{font-family:var(--font-mono);font-size:11px;font-weight:700;}
+.mtag{font-size:8px;padding:2px 7px;border-radius:2px;letter-spacing:1px;font-family:var(--font-mono);}
 .bdesc{font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:9px;}
 .bcode{background:var(--bg);border:1px solid var(--border);border-radius:5px;
-  padding:8px 11px;font-family:'Space Mono',monospace;font-size:10px;color:#6a8caa;line-height:1.9;}
+  padding:8px 11px;font-family:var(--font-mono);font-size:10px;color:#6a8caa;line-height:1.9;}
 .kw{color:var(--accent);}.val{color:var(--green);}.cmt{color:#2e4a62;font-style:italic;}.str{color:var(--yellow);}
 
 /* step colors */
@@ -112,7 +119,7 @@ canvas{display:block;width:100%;}
 /* DECISION TREE */
 .dtree{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 14px;overflow-x:auto;}
 .dti{display:flex;flex-direction:column;align-items:center;min-width:280px;}
-.dn{padding:9px 16px;border-radius:7px;font-family:'Space Mono',monospace;font-size:10px;
+.dn{padding:9px 16px;border-radius:7px;font-family:var(--font-mono);font-size:10px;
   text-align:center;border:1.5px solid;white-space:nowrap;animation:fn .4s ease forwards;opacity:0;}
 @keyframes fn{to{opacity:1;}}
 .dn.start{background:rgba(0,212,255,.07);border-color:var(--accent);color:var(--accent);}
@@ -130,7 +137,7 @@ canvas{display:block;width:100%;}
 .dbr{display:flex;gap:14px;width:100%;justify-content:center;position:relative;}
 .dbr::before{content:'';position:absolute;top:0;left:calc(25% + 7px);right:calc(25% + 7px);height:2px;background:var(--border);}
 .dbc{display:flex;flex-direction:column;align-items:center;flex:1;}
-.dbl{font-family:'Space Mono',monospace;font-size:8px;color:var(--dim);margin-bottom:5px;letter-spacing:1px;}
+.dbl{font-family:var(--font-mono);font-size:8px;color:var(--dim);margin-bottom:5px;letter-spacing:1px;}
 .dup{width:2px;height:18px;background:var(--border);margin:0 auto;}
 
 /* CONFLUENCE CARDS */
@@ -140,7 +147,7 @@ canvas{display:block;width:100%;}
 .cc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
 .cc.bull::before{background:linear-gradient(90deg,var(--green),var(--accent));}
 .cc.bear::before{background:linear-gradient(90deg,var(--red),var(--purple));}
-.cc h3{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;margin-bottom:12px;}
+.cc h3{font-family:var(--font-display);font-size:20px;letter-spacing:1px;margin-bottom:12px;}
 .cc.bull h3{color:var(--green);}.cc.bear h3{color:var(--red);}
 .cklist{list-style:none;display:flex;flex-direction:column;gap:8px;}
 .cklist li{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--dim);}
@@ -151,12 +158,12 @@ canvas{display:block;width:100%;}
 /* PARAMS */
 .ptw{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;overflow-x:auto;}
 .pt{width:100%;border-collapse:collapse;font-size:12px;min-width:320px;}
-.pt th{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--accent);text-align:left;padding:9px 13px;border-bottom:1px solid var(--border);}
+.pt th{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--accent);text-align:left;padding:9px 13px;border-bottom:1px solid var(--border);}
 .pt td{padding:10px 13px;border-bottom:1px solid rgba(26,45,74,.35);color:var(--dim);}
 .pt tr:last-child td{border-bottom:none;}
 .pt tr:hover td{background:rgba(0,212,255,.02);color:var(--text);}
-.pg td{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--purple);background:rgba(176,106,255,.05);padding:6px 13px;}
-.pv{font-family:'Space Mono',monospace;color:var(--yellow)!important;font-size:11px;}
+.pg td{font-family:var(--font-mono);font-size:8px;letter-spacing:2px;color:var(--purple);background:rgba(176,106,255,.05);padding:6px 13px;}
+.pv{font-family:var(--font-mono);color:var(--yellow)!important;font-size:11px;}
 
 /* RISK */
 .rbox{background:rgba(255,68,102,.04);border:1px solid rgba(255,68,102,.18);border-radius:10px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;}
@@ -164,11 +171,11 @@ canvas{display:block;width:100%;}
 
 .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:44px auto;max-width:780px;position:relative;z-index:1;}
 footer{text-align:center;padding:44px 20px 36px;position:relative;z-index:1;}
-footer p{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;}
+footer p{font-family:var(--font-mono);font-size:9px;color:var(--muted);letter-spacing:1px;}
 
 /* Pattern explanation boxes */
 .pat-explain{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-top:12px;}
-.pe-title{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;margin-bottom:5px;}
+.pe-title{font-family:var(--font-mono);font-size:10px;letter-spacing:1px;margin-bottom:5px;}
 .pe-desc{font-size:12px;color:var(--dim);line-height:1.6;}
 </style>
 </head>
@@ -532,7 +539,7 @@ function drawZone(x1, x2, yTop, yBot, fill, stroke, label, labelColor){
   ctx.fillStyle = fill; ctx.fillRect(x1, yTop, x2-x1, yBot-yTop);
   ctx.strokeStyle = stroke; ctx.setLineDash([3,3]); ctx.lineWidth=1;
   ctx.strokeRect(x1, yTop, x2-x1, yBot-yTop); ctx.setLineDash([]);
-  ctx.fillStyle = labelColor; ctx.font = 'bold 9px Space Mono,monospace';
+  ctx.fillStyle = labelColor; ctx.font = 'bold 9px monospace';
   ctx.fillText(label, x1+4, yTop-4);
 }
 
@@ -542,10 +549,10 @@ function drawEntry(x, y, dir='up', label='BUY', color='#00d4ff', alpha=1){
   ctx.fillStyle = color;
   if(dir==='up'){
     ctx.beginPath(); ctx.moveTo(x,y-2); ctx.lineTo(x-7,y-16); ctx.lineTo(x+7,y-16); ctx.closePath(); ctx.fill();
-    ctx.font='bold 10px Space Mono,monospace'; ctx.fillText(label, x-12, y-20);
+    ctx.font='bold 10px monospace'; ctx.fillText(label, x-12, y-20);
   } else {
     ctx.beginPath(); ctx.moveTo(x,y+2); ctx.lineTo(x-7,y+16); ctx.lineTo(x+7,y+16); ctx.closePath(); ctx.fill();
-    ctx.font='bold 10px Space Mono,monospace'; ctx.fillText(label, x-14, y+30);
+    ctx.font='bold 10px monospace'; ctx.fillText(label, x-14, y+30);
   }
   ctx.globalAlpha=1;
 }
@@ -554,7 +561,7 @@ function drawEntry(x, y, dir='up', label='BUY', color='#00d4ff', alpha=1){
 function drawHLine(y, color, label='', alpha=0.6){
   ctx.globalAlpha=alpha; ctx.strokeStyle=color; ctx.setLineDash([5,4]); ctx.lineWidth=1;
   ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); ctx.setLineDash([]);
-  if(label){ ctx.font='9px Space Mono,monospace'; ctx.fillStyle=color; ctx.fillText(label,4,y-3); }
+  if(label){ ctx.font='9px monospace'; ctx.fillStyle=color; ctx.fillText(label,4,y-3); }
   ctx.globalAlpha=1;
 }
 
@@ -629,7 +636,7 @@ function drawOBScene(progress){
     ctx.quadraticCurveTo(pad+12*cw, toY(90), pad+14*cw+cw/2, toY(68));
     ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
     // Arrow label
-    ctx.globalAlpha=alpha; ctx.fillStyle=C.accent; ctx.font='9px Space Mono,monospace';
+    ctx.globalAlpha=alpha; ctx.fillStyle=C.accent; ctx.font='9px monospace';
     ctx.fillText('Price wapas OB mein', pad+9*cw, toY(93)); ctx.globalAlpha=1;
   }
 }
@@ -694,7 +701,7 @@ function drawFVGScene(progress){
 
   // Label: gap ke beech arrow
   if(progress>0.05){
-    ctx.fillStyle=C.green; ctx.font='9px Space Mono,monospace'; ctx.globalAlpha=0.8;
+    ctx.fillStyle=C.green; ctx.font='9px monospace'; ctx.globalAlpha=0.8;
     const midGapY = (fvgTop+fvgBot)/2;
     ctx.fillText('← IMBALANCE ZONE →', pad+3*cw, midGapY+4);
     ctx.globalAlpha=1;
@@ -735,7 +742,7 @@ function drawLQSScene(progress){
   ctx.strokeStyle=C.yellow; ctx.setLineDash([4,3]); ctx.lineWidth=1.5; ctx.globalAlpha=0.5;
   ctx.beginPath(); ctx.moveTo(pad,toY(EQL)); ctx.lineTo(W-pad,toY(EQL)); ctx.stroke();
   ctx.setLineDash([]); ctx.globalAlpha=1;
-  ctx.fillStyle=C.yellow; ctx.font='bold 9px Space Mono,monospace';
+  ctx.fillStyle=C.yellow; ctx.font='bold 9px monospace';
   ctx.fillText('EQUAL LOWS (Stop Clusters)', pad+4, toY(EQL)-5);
 
   // Draw candles
@@ -751,7 +758,7 @@ function drawLQSScene(progress){
       ctx.fillStyle=C.greenFill; ctx.fillRect(x-bw/2,y1,bw,Math.max(y2-y1,1.5));
       // Label sweep
       if(nShow>11){
-        ctx.fillStyle=C.red; ctx.font='8px Space Mono,monospace';
+        ctx.fillStyle=C.red; ctx.font='8px monospace';
         ctx.fillText('SWEEP↓', x-14, toY(c.l)+12);
         ctx.fillStyle=C.green;
         ctx.fillText('CLOSE↑', x-14, toY(c.o)-4);
@@ -820,7 +827,7 @@ function drawFullScene(progress){
   ctx.strokeStyle=C.yellow; ctx.setLineDash([4,3]); ctx.lineWidth=1.2; ctx.globalAlpha=0.45;
   ctx.beginPath(); ctx.moveTo(pad+8*cw,toY(EQL)); ctx.lineTo(W-pad,toY(EQL)); ctx.stroke();
   ctx.setLineDash([]); ctx.globalAlpha=1;
-  ctx.fillStyle=C.yellow; ctx.font='8px Space Mono,monospace';
+  ctx.fillStyle=C.yellow; ctx.font='8px monospace';
   ctx.fillText('💧 EQL', pad+8*cw+4, toY(EQL)-4);
 
   // Swing high marker
@@ -849,7 +856,7 @@ function drawFullScene(progress){
     drawHLine(toY(97),C.green,'TP',alpha*0.7);
     // Labels
     if(alpha>0.5){
-      ctx.fillStyle=C.accent; ctx.font='bold 8px Space Mono,monospace'; ctx.globalAlpha=alpha;
+      ctx.fillStyle=C.accent; ctx.font='bold 8px monospace'; ctx.globalAlpha=alpha;
       ctx.fillText('OB+FVG+LQS = CONFLUENCE', ex-52, ey-36);
       ctx.globalAlpha=1;
     }
